@@ -83,6 +83,10 @@ if (NOT TARGET libabcesop)
   add_subdirectory(abcesop)
 endif()
 
+
+add_subdirectory(abc_static)
+
+
 if (ENABLE_MATPLOTLIB AND NOT TARGET matplot)
   find_package(Python3 COMPONENTS Development NumPy)
   add_library(matplot INTERFACE)
