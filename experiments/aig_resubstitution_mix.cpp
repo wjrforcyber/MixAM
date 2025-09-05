@@ -88,6 +88,7 @@ int main()
     write_aiger( aig, b_path );
     
     Abc_Frame_t * pAbc;
+    Abc_Start();
     pAbc = Abc_FrameGetGlobalFrame();
     std::string s_resub = fmt::format("read {}; resub; write_aiger {}/{}/tempDump.aig;", b_path, EXPERIMENTS_PATH, "tempABC_write");
     if ( Cmd_CommandExecute( pAbc, s_resub.c_str() ) )
@@ -95,6 +96,7 @@ int main()
         std::cerr << fmt::format("Cannot execute command \"{}\".\n", s_resub.c_str() ) << std::endl;
         return 1;
     }
+    Abc_Stop();
     aig_network aigTemp;
     if ( lorina::read_aiger( fmt::format("{}/{}/tempDump.aig", EXPERIMENTS_PATH, "tempABC_write"), aiger_reader( aigTemp ) ) != lorina::return_code::success )
     {
